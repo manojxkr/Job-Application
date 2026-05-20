@@ -7,14 +7,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.Map;
 
-@RestControllerk
+@RestController
 public class UserController {
     @Autowired
     private UserService userService;
@@ -28,13 +26,7 @@ public class UserController {
         return userService.saveuser(user);
 
     }
-
-//    @GetMapping("auth/check")
-//    public Map<String, String> checkAuthentication(Authentication authentication) {
-//        return Map.of("status", "ok", "username", authentication.getName());
-//    }
-
-
+    
     @PostMapping("login")
     public String login(@RequestBody User user){
 

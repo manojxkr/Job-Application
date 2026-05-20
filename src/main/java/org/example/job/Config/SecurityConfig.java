@@ -11,8 +11,6 @@ import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-// import org.springframework.security.config.annotation.web.configurers.AuthorizeHttpRequestsConfigurer;
-// import org.springframework.security.config.annotation.web.configurers.CsrfConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -50,35 +48,7 @@ public class SecurityConfig {
             response.getWriter().write("{\"message\":\"" + resolveAuthMessage(ex) + "\"}");
         }));
         http.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
-        // Customizer<CsrfConfigurer<HttpSecurity>> custCsrf = new
-        // Customizer<CsrfConfigurer<HttpSecurity>>() {
-        // @Override
-        // public void customize(CsrfConfigurer<HttpSecurity>
-        // httpSecurityCsrfConfigurer) {
-
-        // httpSecurityCsrfConfigurer.disable();
-        // }
-        // };
-        // http.csrf(custCsrf);
-        // Customizer<AuthorizeHttpRequestsConfigurer<HttpSecurity>.AuthorizationManagerRequestMatcherRegistry>
-        // custHttp = new
-        // Customizer<AuthorizeHttpRequestsConfigurer<org.springframework.security.config.annotation.web.builders.HttpSecurity>.AuthorizationManagerRequestMatcherRegistry>()
-        // {
-        // @Override
-        // public void customize(
-        // AuthorizeHttpRequestsConfigurer<HttpSecurity>.AuthorizationManagerRequestMatcherRegistry
-        // authorizationManagerRequestMatcherRegistry) {
-        // authorizationManagerRequestMatcherRegistry.anyRequest().authenticated();
-
-        // }
-        // };
-
-        // http.authorizeHttpRequests(custHttp);
-        // // http.csrf(customizer->customizer.disable());
-        // // http.authorizeHttpRequests(request->request.anyRequest().authenticated());
-        // http.httpBasic(Customizer.withDefaults());
-        // http.sessionManagement(session ->
-        // session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
+       
 
         return http.build();
     }
@@ -104,15 +74,6 @@ public class SecurityConfig {
         return config.getAuthenticationManager();
     }
 
-    // @Bean
-    // public UserDetailsService userDetailsService() {
-    // UserDetails user = User.withDefaultPasswordEncoder().
-    // username("manoj").password("1234")
-    // .roles("USER").build();
-    // UserDetails user1 = User.withDefaultPasswordEncoder()
-    // .username("manojj").password("12jj34").roles("ADMIN").build();
-    // return new InMemoryUserDetailsManager(user, user1);
-    //
-    // }
+
 
 }
