@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap');
+
+:root {
+  --page-bg: radial-gradient(circle at 15% 8%, #fff0c9 0%, transparent 42%),
+    radial-gradient(circle at 90% 20%, #ffd7bd 0%, transparent 40%), #f7f4ee;
+  --text-main: #1f2126;
+  --text-muted: #5a6068;
+  --accent: #ff7b3c;
+  --border-soft: #d8d2c7;
+  --chip-bg: #fff0df;
+  --chip-border: #f2d0ad;
+  --chip-text: #8b4a26;
+  --panel-shadow: 0 14px 34px rgba(133, 93, 39, 0.12);
+  --card-shadow: 0 8px 18px rgba(116, 90, 49, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+  color: var(--text-main);
+  background: var(--page-bg);
+}
+
+h1,
+h2 {
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+}
+
+p {
+  margin: 0;
+}
