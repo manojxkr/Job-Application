@@ -64,3 +64,4 @@ frontend/.env
 # OS
 .DS_Store
 Thumbs.db
+FULL_PROJECT.txt
